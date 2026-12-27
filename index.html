@@ -17,9 +17,9 @@
   <link rel="stylesheet" href="theory.css?v=744e8e6763">
   <script defer src="ray-scene.js?v=a2c6897c76"></script>
   <script defer src="kerr.js?v=6a3f0f9f41"></script>
-  <script defer src="app.js?v=f50a70cc00"></script>
+  <script defer src="app.js?v=cf1a51d0f9"></script>
   <script defer src="theory.js?v=bc2ec68caf"></script>
-  <script defer src="spin.js?v=120898f4bf"></script>
+  <script defer src="spin.js?v=4aa235cf95"></script>
 </head>
 <body id="top">
 <header>
@@ -271,7 +271,7 @@
         <div id="spin" class="experiment-body">
           <div class="experiment-intro">
             <h3 id="spin-heading">Black Hole Spin</h3>
-            <p>For a balanced composition, the agents chose a non-spinning hole for Nano Interstellar. Keep the opening camera fixed and add spin. The shadow shifts sideways and the inner edge moves inward.</p>
+            <p>The black hole in Nano Interstellar has zero spin. Keep the opening camera fixed and add spin. The shadow shifts sideways and the inner edge moves inward.</p>
           </div>
     <details class="more spin-science">
       <summary>Camera, disk model and accuracy of the Kerr renders</summary>
@@ -288,11 +288,11 @@
       </div>
       <div id="spin-evidence" class="spin-results">
         <h3>How accurate are the rays?</h3>
-        <p>Fable 5.2 traced each ray in double precision on an H100. It solved the radial and polar Kerr equations, recording disk crossings and frequency shifts. All four frames use a Page–Thorne thin disk at a fixed accretion rate and exposure. To retain detail, the same curve compresses temperatures above the zero-spin peak.</p>
+        <p>A CUDA solver traces each ray in double precision on an H100. It solves the radial and polar Kerr equations and records disk crossings and frequency shifts. All four frames use a Page–Thorne thin disk at a fixed accretion rate and exposure. To retain detail, the same curve compresses temperatures above the zero-spin peak.</p>
         <p>An independent CPU program starts from the spacetime metric and traces 1,408 rays at 34-digit precision. Each sample of 352 includes 80 rays close to the capture boundary. P99 is the 99th percentile of direction error for escaping rays. The last column gives the maximum distance from 720 boundary samples to the analytic curve in pre-composite 4K pixels. These distances approach the discretization limit of the analytic polyline.</p>
-        <div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">a*</th><th scope="col">Rays (billions)</th><th scope="col">H100</th><th scope="col">Fates matched</th><th scope="col">P99 angle (rad)</th><th scope="col">Max relative g error</th><th scope="col">Max boundary error (px)</th></tr></thead><tbody><tr><td>0</td><td>1.11</td><td>18.48 s</td><td>352/352</td><td>4.39 × 10<sup>−6</sup></td><td>4.76 × 10<sup>−6</sup></td><td>1.70 × 10<sup>−7</sup></td></tr><tr><td>0.6</td><td>1.24</td><td>14.82 s</td><td>352/352</td><td>4.83 × 10<sup>−6</sup></td><td>3.20 × 10<sup>−6</sup></td><td>5.26 × 10<sup>−8</sup></td></tr><tr><td>0.9</td><td>1.30</td><td>14.87 s</td><td>352/352</td><td>4.74 × 10<sup>−6</sup></td><td>2.78 × 10<sup>−6</sup></td><td>6.20 × 10<sup>−8</sup></td></tr><tr><td>0.998</td><td>1.32</td><td>15.30 s</td><td>352/352</td><td>3.82 × 10<sup>−5</sup></td><td>1.74 × 10<sup>−5</sup></td><td>7.15 × 10<sup>−8</sup></td></tr></tbody></table></div>
-        <p class="fine">At spin 0.998, the median direction error was about 0.133 nanoradians. The largest error, 0.000393 radians, came from a ray just one millionth of a local radius outside the capture boundary. These tests cover light paths. They do not establish an image-wide brightness or color error. Timings cover GPU ray tracing only.</p>
-        <p class="fine">For each spin, Fable also rendered a reference with 1,024 samples per pixel. We applied the same 8-bit RGB display transform to the backgrounds before compositing and took the largest channel difference per pixel. At least 99.9% of pixels in each image differed by at most one level. The largest difference across all four images was 24 levels.</p>
+        <div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">a*</th><th scope="col">Rays (billions)</th><th scope="col">Fates matched</th><th scope="col">P99 angle (rad)</th><th scope="col">Max relative g error</th><th scope="col">Max boundary error (px)</th></tr></thead><tbody><tr><td>0</td><td>1.11</td><td>352/352</td><td>4.39 × 10<sup>−6</sup></td><td>4.76 × 10<sup>−6</sup></td><td>1.70 × 10<sup>−7</sup></td></tr><tr><td>0.6</td><td>1.24</td><td>352/352</td><td>4.83 × 10<sup>−6</sup></td><td>3.20 × 10<sup>−6</sup></td><td>5.26 × 10<sup>−8</sup></td></tr><tr><td>0.9</td><td>1.30</td><td>352/352</td><td>4.74 × 10<sup>−6</sup></td><td>2.78 × 10<sup>−6</sup></td><td>6.20 × 10<sup>−8</sup></td></tr><tr><td>0.998</td><td>1.32</td><td>352/352</td><td>3.82 × 10<sup>−5</sup></td><td>1.74 × 10<sup>−5</sup></td><td>7.15 × 10<sup>−8</sup></td></tr></tbody></table></div>
+        <p class="fine">At spin 0.998, the median direction error was about 0.133 nanoradians. The largest error, 0.000393 radians, came from a ray just one millionth of a local radius outside the capture boundary. These tests cover light paths. They do not establish an image-wide brightness or color error.</p>
+        <p class="fine">Each spin has a reference render with 1,024 samples per pixel. We applied the same 8-bit RGB display transform to the backgrounds before compositing and took the largest channel difference per pixel. At least 99.9% of pixels in each image differed by at most one level. The largest difference across all four images was 24 levels.</p>
         <p class="fine">The zero-spin frame and the film frame agree in geometry, with a per-pixel luminance correlation of 0.988. They are not identical, because the Kerr renders use the Page–Thorne brightness profile.</p>
         <a class="under" href="assets/spin/validation.json" download="Nano-Interstellar-Kerr-validation.json">Download validation data ↓</a>
       </div>
@@ -310,14 +310,14 @@
     </div>
     <details class="more">
       <summary>From these equations to two renderers</summary>
-      <p>The film uses step one for ray paths and the zero-spin limit of step three for frequency shifts. Claude Fable 5.2 used the spherical symmetry of a non-spinning hole: each ray stays in one plane, so NumPy can solve representative paths once and store three tables, which a Cycles world shader reads for every pixel. The disk study above reads those same tables.</p>
+      <p>The film uses step one for ray paths and the zero-spin limit of step three for frequency shifts. Because a non-spinning hole is spherically symmetric, each ray stays in one plane. The renderer uses NumPy to solve representative paths once and store the results in three tables. A Cycles world shader reads the tables for every pixel. The disk study above reads those same tables.</p>
       <p>For each pixel, take α as the angle between the viewing ray and the direction to the hole. For a camera at radius r, the impact parameter is b = r sin α / √(1 − 2M/r). The opening camera is about 61 M from the hole and 6.7° above the disk.</p>
       <dl>
         <dt>D · 192 × 384</dt><dd>Correct the starting angle for a camera at a finite distance. The shader derives b from the camera radius and the ray direction.</dd>
         <dt>G · 1,024</dt><dd>Look up the extra half-turn angle of an escaping ray. Its total sweep is π + 2G. The shader samples the star map in the outgoing direction.</dd>
         <dt>U · 768 × 2,048</dt><dd>The orbital plane and disk meet along a line. Every half-turn gives the ray another chance to cross it. Look up inverse radius by b and angle, reject crossings outside the disk and composite up to three layers back to front.</dd>
       </dl>
-      <p>The merged model drops the symmetry assumption. A CUDA solver integrates the equations of the second step for every ray in double precision, records up to eight passes through the disk plane and evaluates g from the third step at each one. At a = 0 it reproduces the geometry of the film’s tables. So far it has rendered one frame of the opening shot at four spins. The film itself was not re-rendered with it.</p>
+      <p>The Kerr renderer drops the symmetry assumption. A CUDA solver integrates the equations of the second step for every ray in double precision, records up to eight passes through the disk plane and evaluates g from the third step at each one. At a = 0 it reproduces the geometry of the film’s tables. The spin study uses this renderer for one frame of the opening shot at four spins. The film uses the zero-spin tables throughout.</p>
       <a class="under" href="https://github.com/NVlabs/nanolize/blob/code2video-black-hole/kit/lensing.py#L347-L458" target="_blank" rel="noopener">lensing.py · black_hole()</a>
     </details>
     <details class="more" id="film-check">
@@ -397,7 +397,7 @@
     <div class="section-head">
       <div class="eyebrow"><i></i> BLENDER &nbsp; / &nbsp; CYCLES</div>
       <h2>From the first draft to 4K</h2>
-      <p>Pick a shot and drag the divider. The wireframes use the final Blender cameras. The opening sky lives in a shader, so its comparison starts with the director’s draft.</p>
+      <p>Pick a shot and drag the divider. The wireframes use the final Blender cameras. A shader creates the opening sky, so the first shot pairs a draft with the finished frame.</p>
     </div>
     <div id="filmstrip" aria-label="Shots"></div>
     <div class="compare-tools">

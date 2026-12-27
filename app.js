@@ -18,7 +18,7 @@ addEventListener('scroll',navState,{passive:true});
 navState();
 const annotations=[
   'Light from gas on the far side curves toward the hole. It reaches the camera above the shadow, forming an arch.',
-  'The ship crosses the brightest strip of gas. To make the silhouette legible, the final shot brought it almost five kilometres closer.',
+  'Look for the ship’s silhouette where it crosses the brightest strip of gas.',
   'The fine line near the shadow is a higher-order image. Light winds near the photon sphere, mapping the gas into a very narrow ring.'
 ];
 const note=$('#annotation');
@@ -106,11 +106,11 @@ $('.case-display').onclick=()=>{$('.case-display').classList.toggle('expanded')}
 
 // Draft / wireframe wipe and full-resolution frame viewer.
 const shots=[
-  [0,9,108,'S1c','The missing sky','The director’s previs and the final opening. The ship crosses the bright band in silhouette, giving the hole a sense of scale.'],
-  [9,15,288,'S2b','Heat rejection','Sixteen radiator banks surround the hull. The revision let heat spread from the collars into the inner third of each panel, leaving the outer machinery legible.'],
-  [15,19.5,414,'S3b','Probe release','The camera dropped to 2.25 m. In the 1,920-pixel preview, the gap between guide and probe grew by 204 pixels, up from 157.'],
-  [19.5,23.5,516,'S4b','The second sky','The lens changed from 72 to 69 mm and roll from 22° to 12°, clearing the notebook in the reflection. Glass is hidden in the wireframe to reveal the cabin.'],
-  [23.5,30,642,'S5a','Slack','The aperture stopped down from f/8 to f/11. The notebook grew from 229 to 294 pixels in a 960-pixel preview. The window glass is hidden in the wireframe.']
+  [0,9,108,'The missing sky','The disk wraps around a patch of missing sky. A tiny ship crossing the bright band gives the scene its scale.'],
+  [9,15,288,'Heat rejection','Sixteen radiator banks fan out from the hull. Follow the orange glow from the central collars to the cooler outer panels.'],
+  [15,19.5,414,'Probe release','A thin tether stretches across the gap between the circular guide and the probe. Light from the disk catches the rim of the probe.'],
+  [19.5,23.5,516,'The second sky','The disk appears in the glass, its bright arc crossing the instrument panel. The wireframe leaves out the glass so you can see the cabin.'],
+  [23.5,30,642,'Slack','A notebook floats beside the window on a loose cord. The wireframe reveals how the instruments and the window frame surround the view.']
 ];
 let shot=1,preferred='wire';
 const split=$('#split');
@@ -121,15 +121,16 @@ split.oninput=()=>{
 };
 function selectShot(i){
   shot=i;
-  const n=i+1,[start,end,frame,version,name,changes]=shots[i];
+  const n=i+1,[start,end,frame,name,description]=shots[i];
   const layer=i===0?'draft':preferred;
   $('[data-view="wire"]').hidden=i===0;
   press('#filmstrip button',i);press('[data-view]',layer==='wire'?1:0);
   $('#before').src='assets/'+layer+n+'.webp';$('#after').src='assets/s'+n+'.webp';
   put('#before-name',layer==='wire'?'Wireframe':'Draft');
   $('#before').alt=$('#before-name').textContent+' · S'+n;
-  put('#shot-title',name);put('#shot-change',changes);
-  put('#shot-meta',version+' → S'+n+'fix  ·  '+start+'–'+end+' s  ·  F'+frame);
+  split.setAttribute('aria-label','Compare '+(layer==='wire'?'wireframe':'draft')+' and final render of '+name);
+  put('#shot-title',name);put('#shot-change',description);
+  put('#shot-meta','S'+n+'  ·  '+start+'–'+end+' s  ·  F'+frame);
   split.value=46;split.oninput();
 }
 $('#filmstrip').innerHTML=shots.map((_,i)=>'<button><img loading="lazy" src="assets/t'+(i+1)+'.webp" width="320" height="180" alt=""><span>S'+(i+1)+'</span></button>').join('');
@@ -195,7 +196,7 @@ $$('dialog').forEach(d=>{
   d.onclick=e=>{if(e.target===d)d.close()};
 });
 $$('.pin').forEach(b=>b.setAttribute('aria-label',b.textContent.trim()));
-$$('#filmstrip button').forEach((b,i)=>b.setAttribute('aria-label','S'+(i+1)+' · '+shots[i][4]));
+$$('#filmstrip button').forEach((b,i)=>b.setAttribute('aria-label','S'+(i+1)+' · '+shots[i][3]));
 showTest();selectShot(shot);
 
 // Matched S1 renders. The two close-ups use the exact same crop in both panes.

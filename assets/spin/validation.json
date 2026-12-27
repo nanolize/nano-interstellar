@@ -12,7 +12,6 @@
   },
   "solver": "Double-precision CUDA Kerr geodesics, separated equations in Mino time, adaptive Dormand–Prince 5(4).",
   "reference": "Independent Hamiltonian integration of the full metric with Gragg–Bulirsch–Stoer extrapolation. Spot checks, including critical rays, not an image-wide error bound.",
-  "timing": "GPU ray-tracing passes only. Excludes foreground, compositing, file I/O and queue time.",
   "critical_curve": "Distance in 3840 x 2160 camera pixels from a numerical capture/escape transition to the projected analytic critical curve before compositing. The analytic curve is discretized.",
   "production_tolerance": 1e-10,
   "definitions": {
@@ -29,7 +28,6 @@
       "ISCO_GM_c2": 6.0,
       "render": {
         "gpu": "NVIDIA H100 80GB HBM3",
-        "gpu_seconds": 18.4828,
         "rays": 1113775104,
         "mean_spp": 134.28,
         "rk_steps": 112736171762
@@ -196,8 +194,6 @@
           "render": {
             "tol": 1e-10,
             "rays": 1113052416,
-            "gpu_seconds": 18.4987,
-            "rays_per_s": 60169300.0,
             "mean_spp": 134.193
           }
         },
@@ -216,8 +212,6 @@
           "render": {
             "tol": 1e-10,
             "rays": 8493465600,
-            "gpu_seconds": 101.1427,
-            "rays_per_s": 83975100.0,
             "mean_spp": 1024.0
           }
         },
@@ -236,8 +230,6 @@
           "render": {
             "tol": 1e-08,
             "rays": 1114663680,
-            "gpu_seconds": 10.0153,
-            "rays_per_s": 111296000.0,
             "mean_spp": 134.387
           }
         },
@@ -256,8 +248,6 @@
           "render": {
             "tol": 1e-12,
             "rays": 1113745920,
-            "gpu_seconds": 120.1016,
-            "rays_per_s": 9273360.0,
             "mean_spp": 134.277
           }
         }
@@ -268,7 +258,6 @@
       "ISCO_GM_c2": 3.829069418813151,
       "render": {
         "gpu": "NVIDIA H100 80GB HBM3",
-        "gpu_seconds": 14.818,
         "rays": 1237464320,
         "mean_spp": 149.193,
         "rk_steps": 123914767838
@@ -435,8 +424,6 @@
           "render": {
             "tol": 1e-10,
             "rays": 1237535744,
-            "gpu_seconds": 14.8387,
-            "rays_per_s": 83399300.0,
             "mean_spp": 149.201
           }
         },
@@ -455,8 +442,6 @@
           "render": {
             "tol": 1e-10,
             "rays": 8493465600,
-            "gpu_seconds": 72.8742,
-            "rays_per_s": 116550000.0,
             "mean_spp": 1024.0
           }
         },
@@ -475,8 +460,6 @@
           "render": {
             "tol": 1e-08,
             "rays": 1238555136,
-            "gpu_seconds": 8.5906,
-            "rays_per_s": 144176000.0,
             "mean_spp": 149.324
           }
         },
@@ -495,8 +478,6 @@
           "render": {
             "tol": 1e-12,
             "rays": 1237622528,
-            "gpu_seconds": 88.7738,
-            "rays_per_s": 13941300.0,
             "mean_spp": 149.212
           }
         }
@@ -507,7 +488,6 @@
       "ISCO_GM_c2": 2.320883041761887,
       "render": {
         "gpu": "NVIDIA H100 80GB HBM3",
-        "gpu_seconds": 14.8726,
         "rays": 1299279360,
         "mean_spp": 156.645,
         "rk_steps": 128219349542
@@ -674,8 +654,6 @@
           "render": {
             "tol": 1e-10,
             "rays": 1299018496,
-            "gpu_seconds": 14.8379,
-            "rays_per_s": 87547500.0,
             "mean_spp": 156.614
           }
         },
@@ -694,8 +672,6 @@
           "render": {
             "tol": 1e-10,
             "rays": 8493465600,
-            "gpu_seconds": 72.4442,
-            "rays_per_s": 117241000.0,
             "mean_spp": 1024.0
           }
         },
@@ -714,8 +690,6 @@
           "render": {
             "tol": 1e-08,
             "rays": 1300359680,
-            "gpu_seconds": 8.6795,
-            "rays_per_s": 149820000.0,
             "mean_spp": 156.776
           }
         },
@@ -734,8 +708,6 @@
           "render": {
             "tol": 1e-12,
             "rays": 1299453952,
-            "gpu_seconds": 82.096,
-            "rays_per_s": 15828500.0,
             "mean_spp": 156.666
           }
         }
@@ -746,7 +718,6 @@
       "ISCO_GM_c2": 1.2369706551751847,
       "render": {
         "gpu": "NVIDIA H100 80GB HBM3",
-        "gpu_seconds": 15.2985,
         "rays": 1321938944,
         "mean_spp": 159.377,
         "rk_steps": 130785029100
@@ -913,8 +884,6 @@
           "render": {
             "tol": 1e-10,
             "rays": 1322067968,
-            "gpu_seconds": 15.2403,
-            "rays_per_s": 86747900.0,
             "mean_spp": 159.393
           }
         },
@@ -933,8 +902,6 @@
           "render": {
             "tol": 1e-10,
             "rays": 8493465600,
-            "gpu_seconds": 73.138,
-            "rays_per_s": 116129000.0,
             "mean_spp": 1024.0
           }
         },
@@ -953,8 +920,6 @@
           "render": {
             "tol": 1e-08,
             "rays": 1323016704,
-            "gpu_seconds": 9.0731,
-            "rays_per_s": 145818000.0,
             "mean_spp": 159.507
           }
         },
@@ -973,8 +938,6 @@
           "render": {
             "tol": 1e-12,
             "rays": 1322081536,
-            "gpu_seconds": 98.0343,
-            "rays_per_s": 13485900.0,
             "mean_spp": 159.394
           }
         }

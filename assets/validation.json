@@ -7,7 +7,6 @@
         "looks": "hole",
         "fov_deg": 35.0
       },
-      "reference_s": 80.1,
       "tracer": {
         "rays": 518400,
         "steps": 862,
@@ -31,7 +30,6 @@
         "looks": "hole",
         "fov_deg": 35.0
       },
-      "reference_s": 83.7,
       "tracer": {
         "rays": 518400,
         "steps": 861,
@@ -55,7 +53,6 @@
         "looks": "hole",
         "fov_deg": 100.0
       },
-      "reference_s": 75.5,
       "tracer": {
         "rays": 518400,
         "steps": 809,
@@ -79,7 +76,6 @@
         "looks": "side",
         "fov_deg": 110.0
       },
-      "reference_s": 74.6,
       "tracer": {
         "rays": 518400,
         "steps": 921,
@@ -103,7 +99,6 @@
         "looks": "away",
         "fov_deg": 70.0
       },
-      "reference_s": 57.5,
       "tracer": {
         "rays": 518400,
         "steps": 316,
@@ -120,16 +115,6 @@
       "share_pixels_off_by_10pct_of_max": 0.0,
       "mean_signed_rel": -5.43552528659016e-08
     }
-  },
-  "beauty_render": {
-    "half_f001_s": 5.7,
-    "half_f097_s": 5.1,
-    "4k_128_samples_s": 18.2,
-    "4k_256_samples_s": 18.7,
-    "4k_128_no_denoise_s": 6.2,
-    "4k_128_no_denoise_no_world_sampling_s": 6.2,
-    "world_light_64_s": 5.5,
-    "key_light_64_s": 5.1
   },
   "check_render": {
     "table_D": {
@@ -152,11 +137,6 @@
       "is_float": true,
       "max_abs_error": 0.0,
       "max_value": 6.707643508911133
-    },
-    "render_A": 0.6,
-    "render_B": 0.7,
-    "render_C": 0.6,
-    "render_D": 0.6,
-    "render_E": 0.6
+    }
   }
 }

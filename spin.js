@@ -22,7 +22,7 @@
   const compare=$('#spin-compare'),boundary=$('#spin-contour'),preview=$('#spin-current'),base=$('#spin-base'),loading=$('#spin-wait');
   const zoomSteps=$('#spin-zoom-steps'),originalAlt=full.alt;
   const spinNotes=[
-    'The hole has no spin. Its gas still orbits. This is the balanced composition the agents chose for the film.',
+    'The film opens with a non-spinning black hole. Its gas still orbits.',
     'The inner edge moves from 6 M to 3.83 M. The inner arc closes in on the shadow.',
     'Prograde gas can orbit closer to the hole. Wipe against zero spin to see where the inner arc moves.',
     'Near the spin limit, the two sides diverge most. Compare the edge of the shadow at full resolution.'
